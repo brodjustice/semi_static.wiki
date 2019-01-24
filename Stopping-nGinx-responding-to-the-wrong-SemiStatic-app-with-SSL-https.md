@@ -146,8 +146,8 @@ Adapt the following configuration depending on where your nGinx is located. If y
     server {
         listen 443 ssl;
         server_name _;
-        ssl_certificate /opt/nginx/ssl/nginx.crt;
-        ssl_certificate_key /opt/nginx/ssl/nginx.key;
+        ssl_certificate /usr/local/nginx/ssl/nginx.crt;
+        ssl_certificate_key /usr/local/nginx/ssl/nginx.key;
         return       404;
     }
 
@@ -155,6 +155,6 @@ This nGinx server will now match to certificates that are not on `mywebsite.com`
  
 The certificate for this page can be self generated as it will only return a 404 error. Generate your certificate with:
 
-    sudo openssl req -x509 -nodes -days 1000 -newkey rsa:2048 -keyout /opt/nginx/ssl/nginx.key -out /opt/nginx/ssl/nginx.crt
+    sudo openssl req -x509 -nodes -days 1000 -newkey rsa:2048 -keyout /usr/local/nginx/ssl/nginx.key -out /usr/local/nginx/ssl/nginx.crt
 
 
