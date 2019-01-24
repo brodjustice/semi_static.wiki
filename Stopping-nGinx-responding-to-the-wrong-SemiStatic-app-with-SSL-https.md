@@ -135,7 +135,7 @@ This problem can get even worse if you have say another SemiStatic website say a
     https://a-different-website.nl/entries/22-hello-to-english-readers
 It should be noted that this is not a problem with SemiStatic, rather a problem in understanding how nGinix services requests. A detailed explanation can be found here: ["Why your nginx server is responding to the wrong page"](https://www.itworld.com/article/2987967/data-center/why-your-nginx-server-is-responding-with-content-from-the-wrong-site.html)
 
-The error can be solved by creating a default https server at the top of your configuration:
+Adapt the following configuration depending on where your nGinx is located. If your nginix is situated in `/opt/nginx`, the error can be solved by creating a default https server at the top of your configuration:
 
     server {
         server_name _;
