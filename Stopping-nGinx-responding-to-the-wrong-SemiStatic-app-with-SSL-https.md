@@ -56,8 +56,9 @@ If you have more than one SemiStatic website on your server and you use SSL/HTTP
       root /home/bl/mywebsite/public/en;
       passenger_app_root /home/bl/mywebsite;
 
+      # Put a long expiry on assets as they have a cache bursting string anyway
       location ~ ^/(assets)/  {
-        expires 90d;
+        expires 1y;
         add_header Cache-Control public;
         break;
       }
@@ -65,7 +66,7 @@ If you have more than one SemiStatic website on your server and you use SSL/HTTP
       # Paperclip will upload assets to /public/system... without a cache busting string
       # so we simply set a reasonable expiry date on them
       location ~ ^/(system)/  {
-        expires 30d;
+        expires 1y;
         add_header Cache-Control public;
         break;
       }
@@ -102,7 +103,7 @@ If you have more than one SemiStatic website on your server and you use SSL/HTTP
       passenger_app_root /home/bl/mywebsite;
 
       location ~ ^/(assets)/  {
-        expires 90d;
+        expires 1y;
         add_header Cache-Control public;
         break;
       }
@@ -110,7 +111,7 @@ If you have more than one SemiStatic website on your server and you use SSL/HTTP
       # Paperclip will upload assets to /public/system... without a cache busting string
       # so we simply set a reasonable expiry date on them
       location ~ ^/(system)/  {
-        expires 30d;
+        expires 1y;
         add_header Cache-Control public;
         break;
       }
