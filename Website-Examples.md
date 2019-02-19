@@ -1,11 +1,13 @@
 Some examples of websites using semi_static
-
-## # standard-2col-1col theme
  
 [http://economic-marketing.de/](http://economic-marketing.de/)
 
-[http://girlsski2.com/](http://girlsski2.com/)
+[https://tecsurge.com/](https://tecsurge.com/)
 
-[http://superskillssoccer.com/](http://superskillssoccer.com/)
+[https://multi-channel-home-shopping-conference.eu/](https://multi-channel-home-shopping-conference.eu/)
+
+[https://arminlrau.de/](https://arminlrau.de/)
+
+[https://quantum-websites.com/](https://quantum-websites.com/)
 
 
