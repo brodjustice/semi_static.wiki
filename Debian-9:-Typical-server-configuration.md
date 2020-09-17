@@ -1,4 +1,4 @@
-SemiStatic is tested on Debian 9 Linux. Install Debian 9, minimal installation.
+SemiStatic is tested on Debian 9 Linux. Install Debian 9, minimal installation. The main drawback of this configuration is that Debian 9 installs Nginx version 1.10 which is relatively old and does not support the latest features such as TLSv1.3. 
 
 ### Localisation
 We assume that this will be an "English" application, this does not mean that the Rails and SemiStatic engine cannot be tailored to other languages or locales, but some tools and libraries may not install directly unless the system is in "English".
@@ -109,3 +109,36 @@ To unzip the application we may need to install the zip command and libaries:
 We need the Bundler to manage ruby gems and other task, so make sure that is ready:
 
     # sudo gem install bundler
+
+### PostgreSQL Database
+
+Now install the PostgreSQL 9.6 database. This is a relatively old version of Postgres, but it is stable, sufficient and has been tested with the Ruby libraries (gems) that we use in SemiStatic and Rails 5. In addition PostrgeSQL 9.6 is that latest version available in the Debian 9 repository and installing it avoids any conflict and compilation issues. Should the Debian 9 Postgres version change, you will then have to change the following commands to replace '9.6' with whatever is the latest repository version:
+
+    # sudo apt-get install postgresql-9.6
+
+At time of writing this will install Postgres 9.6. You also need the Postgres dev environment. You may need to taylor your command to install this, but for Postgres 9.6 it will be:
+
+    # sudo apt-get install postgresql-server-dev-9.6
+
+We need to give the 'bl' user (or what ever system user name you choose above) access to the Postgres Server, so change user to 'postgres':
+
+    # sudo su - postgres
+
+Now add the 'bl' user to the Postgres Server with:
+
+    # createuser bl
+
+The general Postgres Server installation is now complete. So exit the postgres user:
+
+    # exit
+
+### Install nGinx and Passenger
+
+Install the nGinx web server:
+
+    # sudo apt-get install nginx
+
+Currently the best way to install is to use the software manager provided by Phsion here: 
+https://www.phusionpassenger.com/docs/tutorials/deploy_to_production/installations/oss/ownserver/ruby/nginx/
+
+You can now add Rails and your application in the usually manner.
