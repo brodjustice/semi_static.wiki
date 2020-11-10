@@ -27,8 +27,7 @@ The nGinx configuration with Passenger is standard except for:
         # Check for query strings specifying pagination. eg http://my-add.com/features/stuff?page=2 will
         # be caught and directed to the Rails app instead of the static pages.
         location / {
-          if ( $arg_page ) {
-            root /home/my-app;
-          }
+          if ( $arg_page ) { root /home/my-app; }
+          if ( $arg_per ) { root /home/my-app; }
         }
       }
